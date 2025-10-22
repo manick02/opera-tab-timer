@@ -1,7 +1,46 @@
 <html>
+  <head>
+    <style>
+      body {
+        width: 300px;
+        padding: 15px;
+        font-family: Arial, sans-serif;
+      }
+      .section {
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: #f5f5f5;
+      }
+      .section h3 {
+        margin: 0 0 8px 0;
+        color: #333;
+        font-size: 14px;
+      }
+      .time {
+        font-size: 16px;
+        font-weight: bold;
+        color: #0066cc;
+      }
+      .domain {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
   <body>
-    <h3>Time spent on this tab:</h3>
-    <div id="time">0</div>
+    <div class="section">
+      <h3>Current Tab</h3>
+      <div id="tabTime" class="time">0s</div>
+      <div id="currentDomain" class="domain"></div>
+    </div>
+    
+    <div class="section">
+      <h3>Domain Total</h3>
+      <div id="domainTime" class="time">0s</div>
+    </div>
+    
     <script src="popup.js"></script>
   </body>
 </html>
