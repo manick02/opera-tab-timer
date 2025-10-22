@@ -2,7 +2,7 @@
   <head>
     <style>
       body {
-        width: 300px;
+        width: 350px;
         padding: 15px;
         font-family: Arial, sans-serif;
       }
@@ -27,18 +27,64 @@
         color: #666;
         margin-top: 5px;
       }
+      .history-toggle {
+        background: #0066cc;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        margin-top: 10px;
+      }
+      .history-toggle:hover {
+        background: #0052a3;
+      }
+      .history-section {
+        display: none;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .history-item {
+        padding: 8px;
+        border-bottom: 1px solid #ddd;
+        font-size: 12px;
+      }
+      .history-date {
+        font-weight: bold;
+        color: #333;
+      }
+      .history-stats {
+        color: #666;
+        margin-top: 4px;
+      }
+      .today-section {
+        background-color: #e8f4fd;
+      }
     </style>
   </head>
   <body>
-    <div class="section">
-      <h3>Current Tab</h3>
+    <div class="section today-section">
+      <h3>Today - Current Tab</h3>
       <div id="tabTime" class="time">0s</div>
       <div id="currentDomain" class="domain"></div>
     </div>
     
-    <div class="section">
-      <h3>Domain Total</h3>
+    <div class="section today-section">
+      <h3>Today - Domain Total</h3>
       <div id="domainTime" class="time">0s</div>
+    </div>
+
+    <div class="section">
+      <h3>Today's Summary</h3>
+      <div id="todayTotal" class="time">0s</div>
+      <div id="todayStats" class="domain"></div>
+      <button id="historyToggle" class="history-toggle">Show History</button>
+    </div>
+    
+    <div id="historySection" class="section history-section">
+      <h3>Daily History (Last 7 Days)</h3>
+      <div id="historyList"></div>
     </div>
     
     <script src="popup.js"></script>
